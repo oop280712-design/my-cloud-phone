@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Phone Multi-Instance Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- หน้าล็อกอิน -->
+  <section id="login-view" class="login-card">
+    <h1>Cloud Phone Studio</h1>
+    <p class="muted">เข้าสู่ระบบเพื่อจัดการหลายจอและหลายบัญชี</p>
+    <label for="email-input">อีเมล</label>
+    <input id="email-input" type="email" placeholder="เช่น name@example.com" autocomplete="email" />
+    <label for="password-input">รหัสผ่าน</label>
+    <input id="password-input" type="password" placeholder="กรอกรหัสผ่าน (เดโม่)" />
+    <button id="login-btn" class="btn primary">เข้าสู่ระบบ</button>
+  </section>
+
+  <!-- หน้าหลัก -->
+  <div id="app-view" class="app-shell hidden">
+    <header class="topbar">
+      <button id="menu-btn" class="icon-btn" aria-label="เมนู">☰</button>
+      <div class="brand">
+        <span id="user-email">-</span>
+        <span id="vip-badge" class="badge hidden">VIP</span>
+      </div>
+      <div class="wallet-pill">ยอดเงิน: <strong id="balance-text">0</strong></div>
+    </header>
+
+    <aside id="drawer" class="drawer hidden">
+      <button data-modal="wallet-modal">เติมเงิน (Wallet)</button>
+      <button data-modal="plans-modal">เลือกแพ็กเกจ</button>
+      <button data-modal="apk-modal">อัปโหลด / ลง APK</button>
+      <button id="logout-btn" class="danger">ออกจากระบบ</button>
+    </aside>
+
+    <main class="workspace">
+      <div class="toolbar">
+        <div>
+          แพ็กเกจ: <strong id="plan-text">-</strong>
+          <span class="muted" id="quota-text"></span>
+        </div>
+        <div class="toolbar-actions">
+          <button id="add-screen-btn" class="btn">+ เพิ่มจอ</button>
+          <button id="view-toggle-btn" class="btn">โหมด: กริด</button>
+        </div>
+      </div>
+
+      <div id="screens-grid" class="screens-grid"></div>
+    </main>
+  </div>
+
+  <!-- โมดอลเติมเงิน -->
+  <div id="wallet-modal" class="modal hidden">
+    <div class="modal-box">
+      <h2>เติมเงิน (Wallet)</h2>
+      <p id="wallet-vip-note" class="muted hidden">บัญชี VIP Unlimited Pass (ไม่ต้องเติมเครดิต)</p>
+      <div class="amount-row">
+        <button class="btn amt-btn" data-amt="100">+100</button>
+        <button class="btn amt-btn" data-amt="300">+300</button>
+        <button class="btn amt-btn" data-amt="500">+500</button>
+        <button class="btn amt-btn" data-amt="1000">+1,000</button>
+      </div>
+      <button id="confirm-topup-btn" class="btn primary">ยืนยันเติมเงิน</button>
+      <ul id="topup-history" class="history"></ul>
+      <button class="btn close-modal">ปิด</button>
+    </div>
+  </div>
+
+  <!-- โมดอลเลือกแพ็กเกจ -->
+  <div id="plans-modal" class="modal hidden">
+    <div class="modal-box">
+      <h2>เลือกแพ็กเกจ Cloud Phone</h2>
+      <div id="plans-list" class="plans-list"></div>
+      <button class="btn close-modal">ปิด</button>
+    </div>
+  </div>
+
+  <!-- โมดอลส่ง APK ไปยัง Backend -->
+  <div id="apk-modal" class="modal hidden">
+    <div class="modal-box">
+      <h2>ส่งไฟล์ APK เข้าเซิร์ฟเวอร์ (ผ่าน API)</h2>
+      <p class="muted">หน้าเว็บส่งไฟล์ไปที่ Backend แล้วให้ Server รัน <code>adb install</code></p>
+      <label for="apk-target">เลือกเครื่องเป้าหมาย</label>
+      <select id="apk-target"></select>
+      <label for="apk-api-url">Backend Upload URL</label>
+      <input id="apk-api-url" type="url" placeholder="https://api.example.com/api/install-apk" />
+      <input id="apk-file" type="file" accept=".apk,.xapk" />
+      <button id="upload-apk-btn" class="btn primary">อัปโหลดและติดตั้ง</button>
+      <pre id="apk-log" class="log">พร้อมใช้งาน</pre>
+      <button class="btn close-modal">ปิด</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
